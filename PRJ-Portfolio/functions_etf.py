@@ -425,17 +425,29 @@ def listStocksCountries(isin):
     #   return[isin,'',100]
    
 #####Con selenium ho problemi, provo con beautiful soup
-def stockCountr(isin):
+def stockCountr(isin,ticker_par):
   if(isin =='US29355A1079_1'): 
     isin='US29355A1079'
-  URL="https://extraetf.com/it/stock-profile/"+isin
-  r = requests.get(URL) 
-  soup = BeautifulSoup(r.content, 'html5lib')
   
-  card=soup.find('div', class_='card-body')
-  country_0=card.find_all('img')
-  #print(country_0[0])
-  country = country_0[1]['title']
+  print("Primo test con extra etf")
+  try:
+    URL="https://extraetf.com/it/stock-profile/"+isin
+    r = requests.get(URL) 
+    soup = BeautifulSoup(r.content, 'html5lib')
+    print("stampo url per stock country")
+    print(URL)
+    card=soup.find('div', class_='card-body')
+    country_0=card.find_all('img')
+    #print(country_0[0])
+    country = country_0[1]['title']
+  except Exception as e:
+      print(f"ExtraETF non disponibile per {isin}")
+      print("Secondo test con Yahoo")
+      ticker = yf.Ticker(ticker_par)
+      info = ticker.info
+      country = info.get('country')
+      print(country)
+
   return country
 #print(stockCountr('US79466L3024'))
 #print(listStocksCountries('GB0007366395'))

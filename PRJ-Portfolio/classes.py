@@ -1347,7 +1347,7 @@ class Portfolio:
 
         elif(portShort['Asset'].loc[i] == "AZIONI"): #e è azione
           #paese = listStocksCountries(portShort['Isin'].loc[i])
-          paese = stockCountr(portShort['Isin'].loc[i])
+          paese = stockCountr(portShort['Isin'].loc[i],portShort['Ticker'].loc[i])
           d = {'Data' :Portfolio.todayDate_f,
               'Asset':portShort['Asset'].loc[i],
               'Ticker':portShort['Ticker'].loc[i],
