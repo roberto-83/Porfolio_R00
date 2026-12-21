@@ -327,10 +327,21 @@ def listEtfCountries(isin):
   
     URL ="https://extraetf.com/api-v2/detail/?extraetf_locale=it&format=json&isin="+isin
    
+    #headers = {
+    #    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    #    "Accept-Language": "it-IT,it;q=0.9", # <--- AGGIUNGI QUESTA RIGA
+    #    "Referer": "https://extraetf.com/it/"
+    #}
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept-Language": "it-IT,it;q=0.9", # <--- AGGIUNGI QUESTA RIGA
-        "Referer": "https://extraetf.com/it/"
+      "User-Agent": (
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+          "AppleWebKit/537.36 (KHTML, like Gecko) "
+          "Chrome/143.0.0.0 Safari/537.36"
+      ),
+      "Accept": "application/json, text/plain, */*",
+      "Accept-Language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
+      "Accept-Encoding": "gzip, deflate",
+      "Referer": "https://extraetf.com/it/"
     }
 
     try:
