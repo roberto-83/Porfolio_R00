@@ -129,6 +129,7 @@ if developerMode == 0:
   #log_insert1("7-12 Aggiornamento Tab Paesi","Inizio","","")
   time8s = time.time()
   #port_pae = port.portafPaesi()
+  port_pae="OFF"
   #print(port_pae)
   delta8 = time.time() - time8s
   log_insert1("7-12 Aggiornamento Tab Paesi - SPENTO","Fine",delta8,initialTime,port_pae)
